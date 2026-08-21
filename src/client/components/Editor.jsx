@@ -110,7 +110,7 @@ export default function Editor({
         onAwarenessUpdate([])
       }
     }
-  }, [documentId, user])
+  }, [documentId, user, onAwarenessUpdate])
 
   if (!provider || !ydoc || !isSynced) {
     return (

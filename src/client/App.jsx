@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { LogOut, PenTool, Edit3 } from 'lucide-react'
+import { LogOut, PenTool } from 'lucide-react'
 import LoginSignup from './components/LoginSignup.jsx'
 import DocumentList from './components/DocumentList.jsx'
 import Editor from './components/Editor.jsx'
@@ -15,7 +15,6 @@ export default function App() {
   const [activeDoc, setActiveDoc] = useState(null)
   const [isAuthLoading, setIsAuthLoading] = useState(true)
   const [isSaving, setIsSaving] = useState(false)
-  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false)
   const [activeUsers, setActiveUsers] = useState([])
 
   // 1. Verify token and load user profile on mount
@@ -88,7 +87,6 @@ export default function App() {
       const data = await response.json()
       if (response.ok) {
         setActiveDoc(data.document)
-        setHasUnsavedChanges(false)
       }
     } catch (err) {
       console.error('Load document error:', err)
@@ -112,7 +110,6 @@ export default function App() {
       if (response.ok) {
         setDocuments([data.document, ...documents])
         setActiveDoc(data.document)
-        setHasUnsavedChanges(false)
       } else {
         alert(data.error || 'Failed to create document')
       }
@@ -143,7 +140,6 @@ export default function App() {
           documents.map((d) => (d.id === activeDoc.id ? { ...d, title: data.document.title } : d))
         )
         setActiveDoc({ ...activeDoc, content: data.document.content })
-        setHasUnsavedChanges(false)
       } else {
         alert(data.error || 'Failed to save document')
       }
